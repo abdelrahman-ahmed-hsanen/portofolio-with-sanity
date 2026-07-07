@@ -1,36 +1,82 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Project Setup
 
-First, run the development server:
+Follow these steps to recreate the project from scratch.
+
+## 1. Create a Next.js Application
+
+Create a new Next.js project using the latest version.
+
+## 2. Configure Biome
+
+Use **Biome** as the project's formatter and linter instead of ESLint and Prettier.
+
+## 3. Install Clerk Authentication
+
+Install Clerk and wrap the root layout with `ClerkProvider`.
+
+## 4. Install and Configure Sanity Studio
+
+Create a new Sanity Studio inside the project.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm create sanity@latest -- --project fd7n3ah0 --dataset production --template clean --typescript --output-path studio
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 5. Install Sanity Packages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install the required packages for Sanity integration, image handling, typography support, and Live Content API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install --legacy-peer-deps next-sanity @sanity/image-url @tailwindcss/typography
+```
 
-## Learn More
+Create the required Sanity configuration files (`client.ts`, `live.ts`, etc.) and add `<SanityLive />` to the root layout to enable live content updates.
 
-To learn more about Next.js, take a look at the following resources:
+## 6. Create Sanity Schemas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create all required schemas (Profile, Projects, Skills, Experience, Site Settings, etc.).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 7. Import Dummy Data
 
-## Deploy on Vercel
+Add the **Data** folder to the project and import the sample data into your Sanity dataset.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Before importing, log in to the Sanity CLI:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+sanity login
+```
+
+Then run the import script:
+
+```bash
+./import-all.sh
+```
+
+## 8. Generate TypeScript Types
+
+Generate the latest schema and TypeScript types whenever the Sanity schemas change.
+
+```bash
+sanity schema extract && sanity typegen generate
+```
+
+## 9. Install shadcn/ui
+
+Initialize shadcn/ui in the project.
+
+```bash
+npm dlx shadcn@latest init
+```
+
+## 10. Continue Development
+
+After completing the setup, start building components, fetching data with `sanityFetch`, and developing the application.
+
+## 10. For background ui use aceternity ui, i used Background Ripple Effect
+
+```bash
+npx shadcn@latest add @aceternity/background-ripple-effect-demo
+https://ui.aceternity.com/components/background-ripple-effect
+```
