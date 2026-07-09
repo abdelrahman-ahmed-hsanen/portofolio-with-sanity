@@ -17,7 +17,7 @@ export const BackgroundRippleEffect = ({
     col: number;
   } | null>(null);
   const [rippleKey, setRippleKey] = useState(0);
-  const ref = useRef<any>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   return (
     <div
@@ -110,22 +110,36 @@ const DivGrid = ({
             }
           : {};
 
+        const cellClassName = cn(
+          "cell relative border-[0.5px] opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]",
+          clickedCell && "animate-cell-ripple [animation-fill-mode:none]",
+        );
+        const cellStyle = {
+          backgroundColor: fillColor,
+          borderColor: borderColor,
+          ...style,
+        };
+
+        if (interactive) {
+          return (
+            <button
+              type="button"
+              key={idx}
+              className={cn(
+                cellClassName,
+                "cursor-pointer appearance-none bg-transparent p-0",
+              )}
+              style={cellStyle}
+              onClick={() => onCellClick?.(rowIdx, colIdx)}
+            />
+          );
+        }
+
         return (
           <div
             key={idx}
-            className={cn(
-              "cell relative border-[0.5px] opacity-40 transition-opacity duration-150 will-change-transform hover:opacity-80 dark:shadow-[0px_0px_40px_1px_var(--cell-shadow-color)_inset]",
-              clickedCell && "animate-cell-ripple [animation-fill-mode:none]",
-              !interactive && "pointer-events-none",
-            )}
-            style={{
-              backgroundColor: fillColor,
-              borderColor: borderColor,
-              ...style,
-            }}
-            onClick={
-              interactive ? () => onCellClick?.(rowIdx, colIdx) : undefined
-            }
+            className={cn(cellClassName, "pointer-events-none")}
+            style={cellStyle}
           />
         );
       })}
