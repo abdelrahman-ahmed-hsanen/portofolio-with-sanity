@@ -10,22 +10,38 @@ interface ProfileImageProps {
   imageUrl: string;
   firstName: string;
   lastName: string;
+  phone?: number;
 }
 
 export function ProfileImage({
   imageUrl,
   firstName,
   lastName,
+  phone,
 }: ProfileImageProps) {
   const [isHovered, setIsHovered] = useState(false);
   const { toggleSidebar, open } = useSidebar();
   const { isSignedIn } = useUser();
   const { openSignIn } = useClerk();
+  const handleWhatsApp = () => {
+    if (!phone) {
+      return null;
+    }
+    const message = encodeURIComponent(
+      `Hi ${firstName}, I found your portfolio and I'd like to discuss a project.`,
+    );
 
+    window.open(
+      `https://wa.me/${phone}?text=${message}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
   return (
     <button
       type="button"
-      onClick={() => (isSignedIn ? toggleSidebar() : openSignIn())}
+      // onClick={() => (isSignedIn ? toggleSidebar() : openSignIn())}
+      onClick={handleWhatsApp}
       className="relative aspect-square rounded-2xl overflow-hidden border-4 border-primary/20 block group cursor-pointer w-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -62,11 +78,12 @@ export function ProfileImage({
           )}
 
           <div className="text-white text-xl font-semibold">
-            {open ? "Close Chat" : "Chat with my AI"}
+            {open ? "Close Chat" : "Chat with Me On WhatsApp"}
           </div>
-          <div className="text-white/80 text-sm">
-            {open ? "Click to close chat" : "Click to open chat"}
-          </div>
+          <div className="text-white/80 text-sm">Click to send message</div>
+          {/* <div className="text-white/80 text-sm">
+            {open ? "Click to close chat" : "Click to send message"}
+          </div> */}
         </div>
       </div>
     </button>

@@ -55,15 +55,15 @@ export function FloatingDockClient({ navItems }: FloatingDockClientProps) {
       icon: <DynamicIcon iconName={item.icon || "IconHome"} />,
       isExternal: item.isExternal,
     })),
-    ...(isSignedIn && !isSidebarOpen
-      ? [
-          {
-            title: "Sign Out",
-            icon: <IconLogout className="h-full w-full" />,
-            onClick: () => signOut(),
-          },
-        ]
-      : []),
+    // ...(isSignedIn && !isSidebarOpen
+    //   ? [
+    //       {
+    //         title: "Sign Out",
+    //         icon: <IconLogout className="h-full w-full" />,
+    //         onClick: () => signOut(),
+    //       },
+    //     ]
+    //   : []),
   ];
 
   const desktop = getVisibleLinks(links, MAX_VISIBLE_ITEMS_DESKTOP);
@@ -73,7 +73,7 @@ export function FloatingDockClient({ navItems }: FloatingDockClientProps) {
     <>
       {/* Desktop: Horizontal dock - bottom left on md, bottom center on lg+ */}
       <div
-        className={`hidden md:block fixed z-30 transition-all duration-300 pointer-events-none group/dock ${
+        className={`hidden md:block fixed z-100 transition-all duration-300 pointer-events-none group/dock ${
           isSidebarOpen
             ? "bottom-0 left-[calc(50%-var(--sidebar-width)/2)] -translate-x-1/2 pb-3"
             : "bottom-4 md:left-4 md:translate-x-0 lg:left-1/2 lg:-translate-x-1/2"
