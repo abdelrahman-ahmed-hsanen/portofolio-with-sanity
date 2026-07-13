@@ -6,7 +6,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { LayoutTextFlip } from "../ui/layout-text-flip";
 import { ProfileImage } from "./ProfileImage";
 
-const HERO_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
+export const HERO_QUERY = defineQuery(`*[_id == "singleton-profile"][0]{
     firstName,
     lastName,
     headline,
@@ -143,6 +143,7 @@ async function HeroSection() {
                   .url()}
                 firstName={profile.firstName || ""}
                 lastName={profile.lastName || ""}
+                phone={profile.phone || null}
               />
             )}
           </div>

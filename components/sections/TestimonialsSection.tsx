@@ -35,7 +35,7 @@ export async function TestimonialsSection() {
       : testimonial.position || "",
     // Use avatar for the main image
     src: testimonial.avatar
-      ? urlFor(testimonial.avatar).width(500).height(500).url()
+      ? urlFor(testimonial.avatar).url()
       : "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop",
     // Pass company logo separately to show next to name
     companyLogo: testimonial.companyLogo

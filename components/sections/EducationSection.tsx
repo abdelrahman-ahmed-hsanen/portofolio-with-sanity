@@ -36,10 +36,7 @@ export async function EducationSection() {
   };
 
   return (
-    <section
-      id="education"
-      className="relative py-20 px-6 bg-muted/30 overflow-hidden"
-    >
+    <section id="education" className="relative py-20 px-6  overflow-hidden">
       {/* Section-wide Dotted Glow Background */}
 
       <div className="container mx-auto max-w-6xl relative z-10">

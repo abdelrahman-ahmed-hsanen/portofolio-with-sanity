@@ -9,7 +9,8 @@ import { ModeToggle } from "@/components/ModeToggle";
 import SidebarToggle from "@/components/SidebarToggle";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { SanityLive } from "@/sanity/lib/live";
+import { sanityFetch, SanityLive } from "@/sanity/lib/live";
+import { HERO_QUERY } from "@/components/sections/HeroSection";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { data: profile } = await sanityFetch({
+    query: HERO_QUERY,
+  });
   return (
     <ClerkProvider>
       <html
@@ -53,7 +57,7 @@ export default async function RootLayout({
               <SidebarInset> {children}</SidebarInset>
               <AppSidebar side="right" />
               <FloatingDock />
-              <SidebarToggle />
+              <SidebarToggle profile={profile} />
               {/* Mode Toggle - Desktop: bottom right next to AI chat, Mobile: top right next to burger menu */}
               <div className="fixed md:bottom-6 md:right-24 top-4 right-18 md:top-auto md:left-auto z-0">
                 <div className="w-10 h-10 md:w-12 md:h-12">
